@@ -24,7 +24,7 @@ and what doesn't.
 - Every note. Plain Markdown, readable by anything.
 - Every script in `AIOS/scripts/`. Plain stdlib Python — run with
   `python3 AIOS/scripts/<name>.py` on any system with Python 3.9+.
-- The boot files (`CLAUDE.md`, `AIOS/me.md`, `AIOS/character.md`,
+- The boot files (`CLAUDE.md`, `AIOS/core.md`, `AIOS/me.md`, `AIOS/character.md`,
   `AIOS/vault-map.md`, `AIOS/skill-map.md`). Point your new AI at them the
   same way — a one-line pointer file plus the actual content in `AIOS/`.
 
@@ -67,9 +67,10 @@ update.
 ### Rebuilding session-start behaviour
 
 Whatever replaces "read these files at the start of every session" on the
-new platform, point it at, in order: `AIOS/me.md`, `AIOS/character.md` (if
-you've customised it), `AIOS/vault-map.md`, `AIOS/skill-map.md`,
-`Atlas/About Me/Working with AI.md`.
+new platform, point it at `AIOS/core.md`. If the platform can run a command on
+every message, have it run `AIOS/scripts/ctx.py --hook` (JSON in, JSON out) and
+the rest loads when needed. If it can't, `core.md` tells the AI to read
+`AIOS/me.md` in full and look the rest up.
 
 ### `migration-scan.py` counts non-cron routines as one bucket
 

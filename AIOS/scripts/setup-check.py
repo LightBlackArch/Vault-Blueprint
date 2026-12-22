@@ -255,6 +255,23 @@ def c_git():
         check("Git", WARN, "repo present, no remote — commits stay local only")
 
 
+def c_rule_loader():
+    ctx = SCRIPTS / "ctx.py"
+    if not ctx.exists():
+        return
+    rc, out, err = run(sys.executable or "python3", str(ctx), "check")
+    if rc:
+        why = next((ln for ln in (out + err).splitlines() if "BROKEN" in ln), "ctx.py check failed")
+        check("Rule loader", WARN, why.replace("ctx check: BROKEN: ", ""))
+        return
+    state = run(sys.executable or "python3", str(ctx), "--hook-status")[1]
+    if ": on" in state:
+        check("Rule loader", PASS, "on, rules load only when a message needs them")
+    else:
+        check("Rule loader", WARN, "not on for this computer, so the AI reads me.md in full instead. "
+              "Turn on: python3 AIOS/scripts/ctx.py --install-hook")
+
+
 def c_vault_check():
     p = SCRIPTS / "vault-check.py"
     if not p.exists():
@@ -279,6 +296,7 @@ def main():
     c_chat_backup_source()
     c_chat_backup_output()
     c_git()
+    c_rule_loader()
     c_vault_check()
 
     print("setup-check — " + str(VAULT))

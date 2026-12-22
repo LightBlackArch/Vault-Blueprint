@@ -138,7 +138,7 @@ merged version to the file yourself and then run it to re-stamp the hash.
 
 ## 3. Merge the brain files by hand — never with the script
 
-`CLAUDE.md`, `AIOS/me.md`, `AIOS/vault-map.md`, `AIOS/skill-map.md` and
+`CLAUDE.md`, `AIOS/core.md`, `AIOS/me.md`, `AIOS/vault-map.md`, `AIOS/skill-map.md` and
 `AIOS/how-to-use-this.md` are **half theirs**. The blueprint's version of
 `vault-map.md` describes folders; theirs describes folders *plus* every note
 they've filed and every convention they invented. Replacing it would be

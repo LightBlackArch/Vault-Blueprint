@@ -78,9 +78,10 @@ You don't need this to use the vault. It's here when you want it.
 | File | What it is |
 |---|---|
 | [[how-to-use-this]] | The full guide — setup, vocabulary, troubleshooting |
+| [[core]] | The short rules every session loads |
 | [[me]] | Who you are and how the AI should work with you |
 | [[vault-map]] | Where everything lives (the AI reads this) |
 | [[skill-map]] | Every skill and routine, editable in plain English |
 
-`CLAUDE.md` at the vault root is a one-line pointer at `AIOS/me.md`. Switching AI
+`CLAUDE.md` at the vault root is a short pointer at `AIOS/core.md`. Switching AI
 providers means writing one new pointer file — nothing else changes.

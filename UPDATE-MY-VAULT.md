@@ -112,7 +112,7 @@ follow `AIOS/skills/update-vault/SKILL.md` in full. Short version:
    not which file changed — numbered, and ask which ones I want.
 3. Apply the ones I picked with `--apply`. Record the ones I turned down with
    `--decline`, so I'm never asked about them again.
-4. `CLAUDE.md`, `AIOS/me.md`, `AIOS/vault-map.md` and `AIOS/skill-map.md` are
+4. `CLAUDE.md`, `AIOS/core.md`, `AIOS/me.md`, `AIOS/vault-map.md` and `AIOS/skill-map.md` are
    half mine — never let the script write those. Merge the structural change
    into them by hand and keep every word I wrote.
 

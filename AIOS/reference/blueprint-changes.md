@@ -57,6 +57,55 @@ are.
 
 ## Changes
 
+### id: rules-load-only-when-needed
+title: Your AI stops reading every rule file before you've typed a word
+files: AIOS/core.md, AIOS/scripts/ctx.py, AIOS/config/ctx-topics.json, CLAUDE.md, AGENTS.md
+needs: Claude Code for the automatic part (optional, other AIs keep reading me.md)
+
+Until now every session began by reading all your rules and both maps in full,
+even if you only wanted to say hi. Now one short file with the most important
+rules is always loaded, and a small script looks at each message and adds only
+the rules that fit: buying rules when you're buying something, file rules when
+you're deleting something. Chats start lighter and your rules don't drown each
+other out. Your own rules in `me.md` keep working without changes: any rule the
+script can't place simply loads at the start of every session.
+
+For the AI doing the merge: in their `CLAUDE.md`, replace the instruction to read
+`me.md` and both maps with the `@AIOS/core.md` line and the paragraph under it,
+keep everything they added themselves, run `python3 AIOS/scripts/ctx.py check`,
+then `python3 AIOS/scripts/ctx.py --install-hook` and tell them to restart the app.
+
+### id: rule-loader-in-setup-and-checks
+title: Setup turns the new rule loading on, and the self-check tells you if it's off
+files: AIOS/scripts/setup.py, AIOS/scripts/setup-check.py, AIOS/scripts/context-budget.py, AIOS/scripts/blueprint-manifest.py, AIOS/scripts/blueprint-update.py, AIOS/skills/update-vault/SKILL.md, AIOS/reference/migration.md, UPDATE-MY-VAULT.md
+needs: nothing
+
+Goes with the change above. Running setup on a new computer switches the lighter
+rule loading on for you, the self-check has a line saying whether it's working,
+and the updater treats your short rules file as yours, so no update can overwrite it.
+
+### id: guides-explain-rule-loading
+title: Your maps and guides describe how rules load now
+files: AIOS/vault-map.md, AIOS/skill-map.md, AIOS/how-to-use-this.md, AIOS/character.md, Home.md, README.md
+needs: the rule loading change above, otherwise skip it
+
+These files used to tell the AI, and you, that every rule file is read at the
+start of each session. They now explain the short always-loaded file, how the
+rest gets added when a message needs it, and how to see what a message would
+load. They're half yours, so your AI adds the new lines by hand and keeps
+everything you wrote. If you skipped earlier updates to your maps, it picks
+those up here too.
+
+### id: links-save-themselves
+title: Links you paste can save themselves
+files: AIOS/scripts/hook-link.py, AIOS/reference/setup.md
+needs: Claude Code, and running one command to switch it on (optional)
+
+Saving a link used to depend on the AI remembering to do it. If you switch this
+on, every link you paste while working in your vault gets its own note, with the
+page's real title, before the AI even answers. It opens the page once to read
+that title. Off until you run `python3 AIOS/scripts/hook-link.py --install-hook`.
+
 ### id: backup-no-pileup-no-sync-copies
 title: The git backup can't slow your computer down any more, and skips sync leftovers
 files: AIOS/scripts/vault-snapshot.py

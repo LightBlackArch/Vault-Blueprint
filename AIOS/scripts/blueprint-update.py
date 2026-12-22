@@ -112,6 +112,7 @@ FALLBACK_CLASSES = (
     ("AIOS/config/", "system"),
     ("CLAUDE.md", "brain"),
     ("AIOS/me.md", "brain"),
+    ("AIOS/core.md", "brain"),
     ("AIOS/vault-map.md", "brain"),
     ("AIOS/skill-map.md", "brain"),
     ("AIOS/how-to-use-this.md", "brain"),

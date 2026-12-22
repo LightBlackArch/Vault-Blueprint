@@ -26,7 +26,7 @@ and `Privat/` for the part no AI touches.
 | Folder | What lives here | AI may write? |
 |---|---|---|
 | `Privat/` | The private half. Diary, people, anything you don't want an AI reading. | **NO — do not read or write** |
-| `AIOS/` | The AI operating system layer: identity, maps, templates, scripts, skill copies. Root holds the boot files (`me.md`, `character.md`, `vault-map.md`, `skill-map.md`) plus subfolders. | Yes |
+| `AIOS/` | The AI operating system layer: identity, maps, templates, scripts, skill copies. Root holds `core.md` (the short rules, always loaded) and the files it looks things up in (`me.md`, `character.md`, `vault-map.md`, `skill-map.md`), plus subfolders. | Yes |
 | `AIOS/templates/` | Note templates: daily, event, project, learn note, media note, weekly review. | Yes |
 | `AIOS/scripts/` | Small Python scripts that read the vault and report or regenerate. No dependencies, plain stdlib, cross-platform (Linux/macOS/Windows). Start with `setup.py` and `setup-check.py` — the rest are named after the routine that runs them (see `AIOS/skill-map.md`), and each has its own docstring. Full catalog: `AIOS/reference/setup.md`. | Yes |
 | `AIOS/skills/` | Plain-markdown master copies of every installed skill. The portability guarantee — and, on platforms without native skill install, the actual working copy an AI reads and follows directly. | Yes |
@@ -88,6 +88,7 @@ table is the difference between one file read and a folder scan.
 | **What did the AI change, and when** | `Calendar/Daily/YYYY-MM-DD.md` → `## Changes` |
 | **What I'm working on overall** | `Efforts/Efforts.md` — the live status table |
 | **Who I am / how to work with me** | `AIOS/me.md` |
+| **Which rules load when**, and why one didn't | `AIOS/config/ctx-topics.json` — `python3 AIOS/scripts/ctx.py test "<message>"` shows what a message loads, `ctx.py check` finds rules nothing reaches |
 | **How I want an AI to behave** | `Atlas/About Me/Working with AI.md` |
 | **What I can actually do, and what needs explaining** | `Atlas/About Me/Tech skill inventory.md` |
 | **My favourite anything** — film, meal, colour, game | `Atlas/About Me/Preferences and tastes.md` §Named favourites — the index. Never answer "that isn't saved" without opening it |
@@ -123,19 +124,18 @@ table is the difference between one file read and a folder scan.
 
 ## Reading order for a new session
 
-1. `AIOS/me.md` — identity and working rules
-2. `AIOS/character.md` — voice and tone, if you've customised it. How the AI
-   talks, not what it does — behavior rules stay in `me.md`.
-3. This file — where things are
-4. `AIOS/skill-map.md` — what tooling exists
-5. `Atlas/About Me/Working with AI.md` — **always. No condition.**
-6. Then, **only if relevant to the request**, the specific project note.
+1. `AIOS/core.md` — the short rules. `CLAUDE.md` loads it by itself in Claude Code.
+2. Everything else **when it's needed**: the rule loader (`AIOS/scripts/ctx.py`) adds
+   the matching rules from `me.md` and `Atlas/About Me/Working with AI.md`, and the
+   matching rows of this file and `skill-map.md`, to each message.
+3. **No loader running** (another AI, another app)? Then read `AIOS/me.md` in full, and
+   `AIOS/character.md` if it's filled in, and look the rest up here.
+4. Then, **only if relevant to the request**, the specific project note.
 
-> [!failure] Step 5 used to have a condition on it, and the condition failed
-> It said "read this if the session involves doing real work rather than
-> answering a question." An AI has to *judge* that, and a condition an AI has to
-> judge is a condition it will skip. Made unconditional. Learn from it: don't put
-> judgement calls in rules you need to actually fire.
+> [!failure] Don't leave loading a rule to the AI's judgement
+> "Read this if the session involves real work" was a rule here once. A condition an
+> AI has to judge is a condition it will skip. So a script does the matching now, and
+> the rules that would hurt to miss sit in `core.md`, which has no condition at all.
 
 Do not scan `Efforts/` or `Atlas/` wholesale. Use this map to open the one or two
 files that matter.

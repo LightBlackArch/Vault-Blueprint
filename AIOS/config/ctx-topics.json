@@ -1,0 +1,218 @@
+{
+  "_what": "Which rules ctx.py adds for which message. Yours to edit. Ids are 'me:' (or 'wai:' for Working with AI.md) plus the start of the rule's id: python3 AIOS/scripts/ctx.py list shows them all. 'when' is a regular expression matched against the message, 'fuzzy' words also match with one typo, 'say' are example messages the check tries. 'rules' are added in full, 'more' (optional) is only named. 'in_core' rules are already covered by AIOS/core.md. 'every_session' ones are added at the start of every session. Run ctx.py check after any edit.",
+  "in_core": [
+    "me:be-direct",
+    "me:don-t-guess",
+    "me:before-asking-me-what",
+    "me:answer-first",
+    "me:anti-loop-rule",
+    "me:never-say-x-doesn-t-exist",
+    "me:after-any-long-research",
+    "me:never-delete-files",
+    "me:no-spoilers",
+    "me:never-tell-me-something-was-saved",
+    "me:before-doing-or-automating",
+    "me:after-a-change-touching",
+    "me:never-hand-me-a-command",
+    "me:missing-access",
+    "me:tell-me-when-a-conversation",
+    "me:never-write-inside",
+    "me:never-answer-when-did-i"
+  ],
+  "every_session": [
+    "me:who-i-am",
+    "me:what-i-actually-know"
+  ],
+  "topics": {
+    "building": {
+      "when": "\\b(re)?build(s|ing)?\\b|\\b(make|create|code|program|add|redo|redesign|improve|implement|publish|deploy|ship|automate)\\b.{0,60}\\b(app|game|site|website|page|tool|script|bot|dashboard|button|menu|feature|widget|extension|plugin|skill|hook|project|repo|login)s?\\b|\\b(github|git|repo|commit\\w*|deploy\\w*|automat\\w*)\\b",
+      "fuzzy": [
+        "build",
+        "website",
+        "github",
+        "commit"
+      ],
+      "rules": [
+        "me:before-doing-or-automating",
+        "me:after-a-change-touching"
+      ],
+      "say": [
+        "build me a new game",
+        "make an app that tracks my sleep",
+        "add a login to the website",
+        "automate that"
+      ]
+    },
+    "choosing": {
+      "when": "\\b(buy|buying|purchase|price|cheap(er|est)?|budget|worth it|recommend\\w*|afford)\\b|\\b(better|best)\\b|\\bvs\\b|\\bcompar(e|ing|ison)\\b|\\bwhich (one|is|should|do|would)\\b|\\bshould i (get|buy|take|pick|choose|use|go)\\b|\\bwhat should i\\b|\\b(top \\d+|ranking|rank|wishlist|alternatives?)\\b|\\b(pay|paying) for\\b|\\bchoose\\b|\\bdecid(e|ing)\\b|\\binstead\\b|\\bi need (a |an |some )?new\\b",
+      "fuzzy": [
+        "compare",
+        "recommend",
+        "better",
+        "cheaper"
+      ],
+      "rules": [
+        "me:when-ranking-options"
+      ],
+      "say": [
+        "i want to buy a new mouse",
+        "which one should i take",
+        "is it worth it",
+        "headphones under 50 euro, what do you recommend"
+      ]
+    },
+    "install": {
+      "when": "\\b(un)?install\\w*\\b|\\bdownload\\w*\\b|\\b(flatpak|pacman|apt|brew|winget|play ?store|app ?store)\\b|\\b(find|need|want|is there)\\b.{0,30}\\b(an?|the|some|any) .{0,25}\\b(app|program|software|tool)\\b|\\b(commands?|terminal)\\b",
+      "fuzzy": [
+        "install",
+        "download"
+      ],
+      "rules": [
+        "me:never-hand-me-a-command"
+      ],
+      "say": [
+        "install google earth",
+        "download steam",
+        "is there an app for that",
+        "give me the command"
+      ]
+    },
+    "broken": {
+      "when": "\\b(broken?|breaks?|bugs?|buggy|crash\\w*|freez\\w*|froze|lag(s|gy|ging)?|stuck|errors?|fail(s|ed|ing)?|glitch\\w*|slow|black screen|fix\\w*|repair|troubleshoot\\w*)\\b|\\b(do(es)?n'?t|did(n'?t| not)|won'?t|is ?n'?t|not|can'?t|stopp?ed|keeps?) (\\w+ )?(clos\\w*|work\\w*|open\\w*|start\\w*|load\\w*|boot\\w*|connect\\w*|show\\w*|turn\\w*|respond\\w*)\\b|\\bwhat'?s? (is )?wrong\\b",
+      "fuzzy": [
+        "broken",
+        "crash",
+        "crashed",
+        "error"
+      ],
+      "rules": [
+        "me:one-fix-at-a-time",
+        "me:troubleshooting-starts"
+      ],
+      "say": [
+        "why isnt it working",
+        "its lagging again",
+        "it doesnt work",
+        "this keeps showing up and then everything breaks"
+      ]
+    },
+    "fun": {
+      "when": "\\b(anime|manga|episodes?|season|series|movies?|films?|novel|chapters?|spoil\\w*|lore|boss|netflix|character|who (would )?wins?)\\b",
+      "fuzzy": [
+        "anime",
+        "spoiler",
+        "spoilers",
+        "episode"
+      ],
+      "also": "media",
+      "rules": [
+        "me:no-spoilers"
+      ],
+      "say": [
+        "when does he die in season 2",
+        "who would win",
+        "what episode is that"
+      ]
+    },
+    "saving": {
+      "when": "\\b(save (it|that|this|them|everything|in|to|as|the|all|my|those|these)|saved|remember|write (it|that|this) down|notes?|obsidian|diary|journal|capture)\\b|\\b(log (it|that|this|all|them)|add (it|that|this|them) (in)?to|don'?t forget)\\b",
+      "fuzzy": [
+        "remember",
+        "obsidian"
+      ],
+      "rules": [
+        "me:new-notes-get-frontmatter",
+        "me:when-we-make-a-real-decision",
+        "me:capture-as-it-happens",
+        "me:my-real-life-goes",
+        "me:writing-is-not-a-reason"
+      ],
+      "say": [
+        "save it and remember it",
+        "make a note about that",
+        "write that down in my diary"
+      ]
+    },
+    "files": {
+      "when": "\\b(delete|remove|trash|clean ?up|move|rename|get rid of|wipe|erase)\\b|\\b(files?|folders?|dropbox|storage|disk|organi[sz]e\\w*|backups?)\\b",
+      "fuzzy": [
+        "delete",
+        "remove",
+        "rename"
+      ],
+      "rules": [
+        "me:never-delete-files",
+        "me:moving-isn-t-deleting",
+        "me:ask-before-deleting"
+      ],
+      "say": [
+        "delete them",
+        "move my projects out of the vault",
+        "rename that folder"
+      ]
+    },
+    "pictures": {
+      "when": "\\b(pictures?|photos?|images?|screenshots?|scans?)\\b",
+      "fuzzy": [
+        "picture",
+        "screenshot"
+      ],
+      "rules": [
+        "me:five-or-more-pictures"
+      ],
+      "say": [
+        "read these screenshots",
+        "what is in these photos"
+      ]
+    },
+    "system": {
+      "when": "\\b(vault|blue ?prints?|claude|cowork|skills?|hooks?|rules?|context|tokens?|automat\\w*|routines?|cron|mcp|plugins?|memory|from now on|every ?time|prompts?)\\b",
+      "rules": [
+        "me:how-to-work-with-me",
+        "me:after-a-change-touching"
+      ],
+      "say": [
+        "make a rule for that",
+        "what is loaded in the vault",
+        "update my vault from the blueprint",
+        "from now on do it like this"
+      ]
+    },
+    "about": {
+      "when": "\\b(my (pc|laptop|computer|phone|machines?|specs|goals?|projects?|job|school|plans?|birthday|family)|career|homework|exam|who am i|about me|how old am i)\\b",
+      "fuzzy": [
+        "laptop",
+        "school"
+      ],
+      "rules": [
+        "me:my-devices",
+        "me:where-i-m-heading",
+        "me:active-projects"
+      ],
+      "say": [
+        "can my laptop run that",
+        "what are my goals",
+        "who am i"
+      ]
+    }
+  },
+  "core_hashes": {
+    "me:be-direct-no-sugarcoating-push-back-when-i": "abe9b5ea3a",
+    "me:don-t-guess-before-stating-specs-prices-ve": "af78e85b6c",
+    "me:before-asking-me-what-an-unfamiliar-name-o": "b0622d395b",
+    "me:answer-first-explanation-second-never-open": "3ddaa57b4d",
+    "me:anti-loop-rule-if-i-correct-you-or-repeat": "4d1282d264",
+    "me:never-say-x-doesn-t-exist-from-a-local-pac": "6a46e08b88",
+    "me:after-any-long-research-or-multi-step-job": "59b97a30ff",
+    "me:never-delete-files-without-asking-everythi": "6ab790726d",
+    "me:no-spoilers-nothing-past-where-i-am-in-a-s": "14f193c9e3",
+    "me:never-tell-me-something-was-saved-before-i": "ecd32c6fef",
+    "me:before-doing-or-automating-anything-by-han": "35b8089d81",
+    "me:after-a-change-touching-more-than-a-couple": "d8b7bef062",
+    "me:never-hand-me-a-command-with-a-placeholder": "f1d8020d9a",
+    "me:missing-access-tell-me-don-t-quietly-route": "93cff8d0df",
+    "me:tell-me-when-a-conversation-is-getting-clo": "89e177f56b",
+    "me:never-write-inside-privat-don-t-read-it-ei": "4bdb4d6fdb",
+    "me:never-answer-when-did-i-from-memory-run": "11943a3bb2"
+  }
+}

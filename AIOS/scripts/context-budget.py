@@ -55,6 +55,10 @@ BOOT_FILES = [
     "Atlas/About Me/Working with AI.md",
 ]
 
+# With the rule loader (ctx.py) only the short core.md is always loaded; the files above are looked up when needed.
+if "@AIOS/core.md" in ((VAULT / "CLAUDE.md").read_text(encoding="utf-8") if (VAULT / "CLAUDE.md").exists() else ""):
+    BOOT_FILES = ["CLAUDE.md", "AIOS/core.md"]
+
 # Skills whose FULL BODY loads in essentially every vault session
 ALWAYS_ON = ["auto-capture", "vault-first", "vault-librarian", "no-bullshit"]
 

@@ -1,11 +1,10 @@
 # CLAUDE.md
 
-Go immediately to `AIOS/me.md` and read it. Then read `AIOS/vault-map.md` and
-`AIOS/skill-map.md`.
+@AIOS/core.md
 
-Do this every time without exception at the start of every session.
-
-Confirm in one line that you've read all three, then wait for instructions.
+The line above puts `AIOS/core.md` in every session: the short rules, and how the rest
+gets loaded only when it's needed. **If you can't see its text in your context (it starts
+with "# core.md"), read `AIOS/core.md` now**, before anything else, and follow it.
 
 If `AIOS/scripts/session-digest.py` exists, run `python3 AIOS/scripts/session-digest.py context`
 too. It lists what recent sessions in this vault were about and which files they
@@ -46,7 +45,7 @@ follow `AIOS/skills/update-vault/SKILL.md` in full. Short version:
    not which file changed — numbered, and ask which ones I want.
 3. Apply the ones I picked with `--apply`. Record the ones I turned down with
    `--decline`, so I'm never asked about them again.
-4. `CLAUDE.md`, `AIOS/me.md`, `AIOS/vault-map.md` and `AIOS/skill-map.md` are
+4. `CLAUDE.md`, `AIOS/core.md`, `AIOS/me.md`, `AIOS/vault-map.md` and `AIOS/skill-map.md` are
    half mine — never let the script write those. Merge the structural change
    into them by hand and keep every word I wrote.
 

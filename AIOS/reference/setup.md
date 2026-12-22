@@ -59,6 +59,8 @@ tags:
 | `hook-video.py` | A hook that runs `video.py` on every pasted video link before the model reads your message. `--install-hook` wires it in. |
 | `link.py` | Saves every URL you send as its own note in `Atlas/Links/` with the page's real title; `--find`, `--list`, `--check` for dead links. |
 | `person.py` | One note per family member, friend or teacher in `Atlas/People/`; creates it on first mention, appends dated facts after. |
+| `ctx.py` | The rule loader. `core.md` is always loaded; this adds the rest of your rules and the matching map rows only when a message needs them. `--install-hook` turns it on (`setup.py` does that for you), `test "<message>"` shows what a message would load, `check` finds rules nothing can reach. |
+| `hook-link.py` | A hook that saves every link you paste before the AI reads your message. `--install-hook` wires it in. |
 | `hook-person.py` | A hook that notices when your message is about a person and tells the AI to save what it learns. `--install-hook` wires it in. |
 | `reminder.py` | A reminder that comes back at the start of every session until you say stop. |
 | `cooldowns.py` | `--check` / `--upcoming N` on `Calendar/Cooldowns.md` — computes days left and flags what has unlocked. |

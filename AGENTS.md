@@ -6,9 +6,10 @@ this same root. Nothing in them is Claude-only.
 
 At the start of every session in this folder, before anything else:
 
-1. Read `CLAUDE.md` completely and follow it exactly. It names the files to
-   read, in order, and what to do if the vault isn't set up yet.
-2. Never read or write anything under `Privat/`.
+1. Read `CLAUDE.md` completely and follow it exactly.
+2. Read `AIOS/core.md`. The `@AIOS/core.md` line in `CLAUDE.md` loads it by
+   itself only in Claude Code. It says what else to read, and when.
+3. Never read or write anything under `Privat/`.
 
 If this file and `CLAUDE.md` ever disagree, `CLAUDE.md` wins. Keep it that
 way: change the instructions there, never here, so there is only one copy.

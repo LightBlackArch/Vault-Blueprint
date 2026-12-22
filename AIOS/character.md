@@ -12,7 +12,7 @@ tags:
 > `AIOS/vault-map.md`) if you don't want a separate voice file. Keep it if
 > "be direct" in `me.md` hasn't actually changed how the AI *writes*.
 
-> [!important] Boot file, read right after `me.md`
+> [!important] Loaded at the start of every session once you fill it in
 > This governs *how* the AI talks, not what it does — behavior rules stay in
 > `me.md` and `Atlas/About Me/Working with AI.md`. Split out on its own
 > because a values list alone doesn't change sentence-level habits — the

@@ -26,8 +26,10 @@ What it does
          skill day to day
        - the session digest (session-digest.py), hourly — optional, a
          one-line-per-session index of your past Claude Code sessions
-  4. Runs the vault's own health check and prints the result.
-  5. Prints exactly what still needs a human — installing an app, signing
+  4. Turns on the rule loader (ctx.py) if Claude is on this machine: one
+     entry in Claude's settings file, every other setting left as it is.
+  5. Runs the vault's own health check and prints the result.
+  6. Prints exactly what still needs a human — installing an app, signing
      into an account. A script that half-installs something with sudo is
      worse than one that hands you the one command to run yourself.
 
@@ -162,6 +164,28 @@ def install_job(name, script, every_min, dry, required=True):
              f'python3 "{path}" --install-schedule --every-min {every_min}')
 
 
+def rule_loader(dry):
+    """The hook that adds your rules only when a message needs them. Optional: without it the AI reads me.md whole."""
+    ctx = SCRIPTS / "ctx.py"
+    if not ctx.exists():
+        return
+    def run(flag):
+        return subprocess.run([sys.executable or "python3", str(ctx), flag], capture_output=True, text=True)
+    state = run("--hook-status").stdout
+    if "no app" in state:
+        todo("no Claude settings folder on this machine, so rules load by reading me.md in full. "
+             "Once Claude Code is installed, run:", f'python3 "{ctx}" --install-hook')
+    elif ": on" in state:
+        ok("rule loader is on: rules load only when a message needs them")
+    elif dry:
+        todo("the rule loader is not on yet", f'python3 "{ctx}" --install-hook')
+    elif run("--install-hook").returncode == 0:
+        ok("rule loader turned on. Restart the Claude app once so it notices")
+    else:
+        fail("couldn't turn on the rule loader")
+        todo("Run this yourself and read what it says:", f'python3 "{ctx}" --install-hook')
+
+
 def run_checks():
     for name in ("vault-check.py", "canon-check.py"):
         p = SCRIPTS / name
@@ -246,6 +270,7 @@ def do_setup(dry):
     if (Path.home() / ".claude" / "projects").is_dir():
         install_job("session-digest", "session-digest.py", 60, dry, required=False)
 
+    rule_loader(dry)
     run_checks()
     manual_steps()
     print()

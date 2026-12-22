@@ -78,6 +78,11 @@ part that actually breaks in practice:
   connects to what" from your links in under a second; `session-digest.py`
   keeps one readable line per past Claude Code session. Everything stays a
   file you can open.
+- **It loads your rules only when they matter.** Most setups make the AI read
+  every instruction file before you typed a word. Here one short file is always
+  loaded, and a small script reads each message and adds just the rules that fit:
+  buying rules when you're buying, file rules when you're deleting. A new rule
+  works from the next session on without sorting it anywhere.
 - **It writes things down without being asked.** `auto-capture` runs every
   session. A fact, a decision, a screenshot's contents — it gets its own
   note, in the right folder, logged, instead of evaporating when the chat
@@ -165,9 +170,10 @@ Once it's running, keeping it current is one line, any time:
 ```
 CLAUDE.md              One paragraph. The only thing an AI needs to boot.
 AIOS/                  Identity, maps, scripts, skills, templates — the system.
+  core.md              The short rules. The only file every session loads in full.
   me.md                Who you are. Never touched by an update script.
   skill-map.md          What tooling exists and when it fires.
-  scripts/              50 small, dependency-free Python scripts (`selftest-all.py` tests them).
+  scripts/              57 small, dependency-free Python scripts (`selftest-all.py` tests them).
   skills/               auto-capture, no-bullshit, vault-first, vault-librarian,
                          daily-brief, setup-vault, update-vault.
 Atlas/                  Knowledge, reference, media, research — timeless material.

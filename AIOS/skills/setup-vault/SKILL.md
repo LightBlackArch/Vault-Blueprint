@@ -57,7 +57,9 @@ what it actually printed** — don't paraphrase "it worked." This script:
 creates the folders the automation needs, finds whatever job scheduler this
 OS actually has (cron on Linux/macOS, Task Scheduler on Windows) and installs
 the chat-backup, changelog-check and (if `git` is present) vault-snapshot
-jobs through it, then runs a vault health check.
+jobs through it, turns on the rule loader (one entry in Claude's settings file,
+so rules load only when a message needs them; tell the user it needs one app
+restart), then runs a vault health check.
 
 **If `python3` isn't found**, try `python`. If neither exists, stop here and
 give the exact install command for their OS — don't guess or skip this step:
@@ -191,7 +193,8 @@ Rules while interviewing, same as any session in this vault:
 Where answers go: follow the routing table at the bottom of
 `AIOS/setup-questions.md`. In short — `AIOS/me.md` gets the short summary
 (replace the `<< >>` placeholders for whichever sections you just answered;
-keep it short since it's loaded every session), `Atlas/About Me/` gets one
+keep it short: who they are and what they know load every session, the rest
+when a message needs it), `Atlas/About Me/` gets one
 note per subject, `Efforts/` gets one note per project. **Only delete the
 TEMPLATE warning box once every placeholder in the file is gone** — after
 Section 1 alone, most of `me.md` (devices, skills, projects, behavior rules)
@@ -225,7 +228,8 @@ this is one sentence each:
 
 - **The vault is the memory, not the AI.** These are plain text files. Any AI
   that can read this folder starts a session already knowing the user,
-  because it reads `AIOS/me.md` and the relevant notes first, every time.
+  because it gets `AIOS/core.md` first, then the rules and notes that fit what
+  they asked.
 - **Chats save themselves**, if the scheduler installed — a script runs
   automatically and copies conversations into `AIOS/history/chat-history/cowork/` as
   readable Markdown. Point them at that folder.

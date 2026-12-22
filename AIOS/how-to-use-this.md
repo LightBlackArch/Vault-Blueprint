@@ -154,10 +154,14 @@ This is the failure mode nobody warns you about.
 **Notes are free.** They're loaded on demand, only when relevant, via
 `vault-map.md`. You can have a thousand.
 
-**The always-on instruction layer is not free.** Skill descriptions, `me.md`,
-`vault-map.md`, `skill-map.md`, and the body of every always-on skill get loaded
-*in full, on every single session*, before you type a word. Every line you add
-there is paid forever.
+**The always-on instruction layer is not free.** Skill descriptions, `CLAUDE.md`,
+`core.md`, and the body of every always-on skill get loaded *in full, on every single
+session*, before you type a word. Every line you add there is paid forever.
+
+That's why `core.md` is short. The long rules in `me.md` and the two maps are looked up
+by `AIOS/scripts/ctx.py`, which reads each message and adds only what matches. So put a
+new rule in `me.md`, not in `core.md`. To see what a message would load:
+`python3 AIOS/scripts/ctx.py test "should i buy a new mouse"`.
 
 So when a rule isn't being followed, the instinct is to add more text explaining
 it. That's almost always wrong. **A failing rule needs a mechanism, not more
