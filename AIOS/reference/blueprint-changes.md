@@ -57,6 +57,88 @@ are.
 
 ## Changes
 
+### id: backup-no-pileup-no-sync-copies
+title: The git backup can't slow your computer down any more, and skips sync leftovers
+files: AIOS/scripts/vault-snapshot.py
+needs: nothing
+
+Only matters if you use the optional git backup. When an upload took too long,
+parts of it kept running in the background, and a new batch piled up every ten
+minutes until the computer crawled. Now a stuck upload is stopped completely.
+The backup also leaves out the "conflicted copy" files Dropbox makes, because
+their names contain your computer's name, and it tells you in plain words when
+a second computer is blocking the upload.
+
+### id: run-logs-stay-small
+title: The scripts' own logs stop growing forever
+files: AIOS/scripts/scriptlog.py
+needs: nothing
+
+Every script writes down when it ran and what it printed. Nothing ever trimmed
+that, and in one real vault a single log reached 67 MB and helped fill a free
+Dropbox. Now long output is shortened and only the recent runs are kept. Your
+notes are not touched, only these logs.
+
+### id: standing-reminders
+title: "Remind me every time until I say stop" now really works
+files: AIOS/scripts/reminder.py, AIOS/scripts/session-digest.py
+needs: nothing (it shows up by itself in Claude Code; any other AI has to run one command)
+
+Tell your AI "remind me to renew my passport from Monday on, until I say stop"
+and it comes back at the start of every session from that day. Before this, a
+reminder was forgotten as soon as the chat ended. Say stop and it's gone.
+
+### id: people-nicknames-and-hook
+title: Your AI remembers people better, and knows their nicknames
+files: AIOS/scripts/person.py, AIOS/scripts/hook-person.py
+needs: Claude Code or the Claude desktop app for the automatic part (optional)
+
+If a person's note says "goes by Sam", then "Sam" now finds that note instead
+of starting a second one about the same person. There is also an optional
+helper you can switch on: when a message is about someone you know, it reminds
+your AI to save what it learned about them. Switching it on adds one line to
+your Claude settings, and nothing leaves your computer.
+
+### id: video-hook-folder-with-space
+title: The automatic video watcher now works if your folder name has a space in it
+files: AIOS/scripts/hook-video.py
+needs: nothing
+
+The optional helper that reads a video before your AI answers never started if
+the path to your vault had a space in it, like "My Vault", and it never said
+so. That's fixed. If you switched it on before, run
+`python3 AIOS/scripts/hook-video.py --install-hook` once more after updating.
+
+### id: me-md-spoilers-moves-pictures
+title: Three new default rules: no spoilers, finish a move, hand off big photo batches
+files: AIOS/me.md
+needs: nothing
+
+Your AI won't tell you anything past where you are in a show, game or book
+unless you ask. When you tell it to move something it does the whole move
+instead of asking or stopping halfway. And a big pile of pictures goes to a
+cheaper helper, which saves your usage. This is your own rules file, so your AI
+adds the lines by hand and keeps everything you wrote.
+
+### id: release-check-reads-file-names
+title: A safety check for people who publish their own copy of the blueprint
+files: AIOS/scripts/blueprint-release.py
+needs: nothing
+
+You can skip this if you only use the vault for yourself. If you share your own
+version publicly, the check that looks for personal details before publishing
+now reads file names too, not just what's inside the files. It missed a few
+once, because the computer's name was in the file name.
+
+### id: tool-lists-name-reminder-and-person-hook
+title: The tool lists mention the new reminder and people helpers
+files: AIOS/skill-map.md, AIOS/reference/setup.md
+needs: nothing
+
+Your AI looks in these two lists to know what it can do. They now name the
+reminder and the people helper, so it uses them without you having to say
+which script. Take this one if you took either of those.
+
 ### id: tidy-housekeeping-report
 title: Say "tidy" and your AI hands you a housekeeping list
 files: AIOS/scripts/tidy.py

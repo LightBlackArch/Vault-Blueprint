@@ -59,6 +59,8 @@ tags:
 | `hook-video.py` | A hook that runs `video.py` on every pasted video link before the model reads your message. `--install-hook` wires it in. |
 | `link.py` | Saves every URL you send as its own note in `Atlas/Links/` with the page's real title; `--find`, `--list`, `--check` for dead links. |
 | `person.py` | One note per family member, friend or teacher in `Atlas/People/`; creates it on first mention, appends dated facts after. |
+| `hook-person.py` | A hook that notices when your message is about a person and tells the AI to save what it learns. `--install-hook` wires it in. |
+| `reminder.py` | A reminder that comes back at the start of every session until you say stop. |
 | `cooldowns.py` | `--check` / `--upcoming N` on `Calendar/Cooldowns.md` — computes days left and flags what has unlocked. |
 | `money.py` | Logs a transaction or sets a real balance in the money note's ledger, and flags drift against what it predicted. |
 | `screentime.py` | Logs a day's screen time and sleep; `--avg` for the rolling average, `--check` for a warning only when a threshold is crossed. |

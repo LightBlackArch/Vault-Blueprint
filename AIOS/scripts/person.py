@@ -236,6 +236,12 @@ def find_note(name: str):
     for p in PEOPLE.glob("*.md"):
         if p.stem.lower() == target:
             return p
+    # A nickname: `--relation "friend, goes by Sam"` makes "Sam" find that note
+    # instead of starting a second one about the same person.
+    for p in PEOPLE.glob("*.md"):
+        m = re.search(r"^relation:.*?goes by ([^;,\n\"']+)", p.read_text(encoding="utf-8"), re.M | re.I)
+        if m and m.group(1).strip().lower() == target:
+            return p
     return None
 
 

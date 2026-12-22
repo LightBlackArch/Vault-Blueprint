@@ -5,7 +5,8 @@ Privat/
 .obsidian/workspace-mobile.json
 .trash/
 .DS_Store
-*.conflicted copy*
+# Dropbox names a clash "note (someone's conflicted copy 2026-01-01).md".
+*conflicted copy*
 __pycache__/
 *.pyc
 .changelog-snapshot.json

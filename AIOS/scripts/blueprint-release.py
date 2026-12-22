@@ -189,6 +189,11 @@ def main():
     else:
         say(True, "every changed system file is described in plain English")
 
+    # No sync leftovers. Runs without a denylist, so CI catches it as well.
+    clash = [f for f in git("ls-files").splitlines() if "conflicted copy" in f]
+    say(not clash, "no sync-conflict copies in the repo" if not clash
+        else f"{len(clash)} sync-conflict copies are tracked — `git rm --cached` them: {clash[0]}")
+
     # 6. nothing personal, if a denylist is reachable
     deny = None
     for cand in (Path(os.environ["BLUEPRINT_DENYLIST"]) if os.environ.get("BLUEPRINT_DENYLIST") else ROOT / "nope",
@@ -222,6 +227,18 @@ def main():
         skip = ("/.git/", "__pycache__", "/Privat/", "AIOS/history/",
                 "AIOS/generated/", ".pyc", "blueprint-allowed.txt")
         hits = []
+        # File NAMES leak too, and everywhere: the content scan below skips
+        # generated folders, and nine "(<computer name>'s conflicted copy ...)"
+        # files once got pushed while this check said clean.
+        for f in git("-c", "core.quotepath=off", "ls-files", "--cached", "--others",
+                     "--exclude-standard").splitlines():
+            f = f.strip().strip('"')
+            for t in terms:
+                try:
+                    if re.search(t, f, re.I):
+                        hits.append(f"file name: {f}: /{t}/")
+                except re.error:
+                    continue
         for p in ROOT.rglob("*"):
             rel = p.relative_to(ROOT).as_posix() if p.is_file() else ""
             if not p.is_file() or any(s.strip("/") in p.as_posix() for s in skip):

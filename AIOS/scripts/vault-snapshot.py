@@ -45,7 +45,9 @@ import scriptlog  # noqa: F401 -- logs this run to AIOS/history/scripts/
 
 import argparse
 import datetime as dt
+import os
 import re
+import signal
 import shutil
 import subprocess
 import sys
@@ -69,12 +71,60 @@ def git(*args, timeout=120):
     """Run one git command inside the vault. Never raises."""
     cmd = ["git", "-C", str(VAULT), *args]
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-        return p.returncode, p.stdout.strip(), p.stderr.strip()
+        rc, out, err = _run(cmd, timeout)
     except FileNotFoundError:
         return 127, "", "git is not installed on this machine"
+    if rc == 124:
+        err = f"git {args[0]} timed out after {timeout}s"
+    return rc, out.strip(), err.strip()
+
+
+def _run(cmd, timeout):
+    """Run cmd; on timeout kill it AND everything it started.
+
+    subprocess.run(timeout=) only kills the direct child. `git push` starts
+    `git pack-objects`, which survives that, keeps eating CPU and memory, and
+    a new one piles up on every scheduled run until the computer crawls.
+    """
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, encoding="utf-8", errors="replace",
+                         start_new_session=(os.name != "nt"))
+    try:
+        out, err = p.communicate(timeout=timeout)
+        return p.returncode, out, err
     except subprocess.TimeoutExpired:
-        return 124, "", f"git {args[0]} timed out after {timeout}s"
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        else:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        p.communicate()
+        return 124, "", ""
+
+
+CONFLICT_PATTERN = "*conflicted copy*"
+
+
+def ignore_conflicted_copies() -> None:
+    """Keep Dropbox's "(... conflicted copy ...)" duplicates out of git.
+
+    Their names carry the computer's name, so on a public repo each one is a
+    small leak. This goes in .git/info/exclude, not .gitignore: that file is
+    yours, and a script shouldn't edit it. Copies git already tracks stay
+    tracked; `git rm --cached <file>` stops that without deleting the file.
+    """
+    rc, out, _ = git("rev-parse", "--git-path", "info/exclude")
+    if rc != 0 or not out:
+        return
+    p = VAULT / out
+    old = p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
+    if CONFLICT_PATTERN in old.splitlines():
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(old + ("" if not old or old.endswith("\n") else "\n") + CONFLICT_PATTERN + "\n",
+                 encoding="utf-8")
 
 
 def clear_stale_lock(max_age_seconds: int = 300) -> str | None:
@@ -216,6 +266,7 @@ def snapshot(push=True) -> dict:
                 "repo_ok": False, "errors": [msg], "dirty_files": 0,
                 "unpushed": None}
 
+    ignore_conflicted_copies()
     s = collect()
     if not s["repo_ok"]:
         return s
@@ -255,6 +306,10 @@ def snapshot(push=True) -> dict:
                         "2021. Switch the remote to SSH instead.")
             elif "could not read from remote" in low or "permission denied" in low:
                 hint = "  ← the SSH key on this machine isn't on your GitHub account yet."
+            elif "fetch first" in low or "non-fast-forward" in low:
+                hint = ("  ← another computer pushed to the same branch first, so this one "
+                        "stays stuck until the two are merged. Ask your AI to fetch and "
+                        "merge it; don't force-push, that throws the other one's history away.")
             s["errors"].append(f"git push failed: {err}{hint}")
         else:
             s["pushed_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -354,6 +409,35 @@ def print_report(s: dict) -> None:
     print(f"\n  written to       {STATUS_NOTE.relative_to(VAULT)}\n")
 
 
+def selftest() -> int:
+    """Throwaway repo: conflicted copies stay out, and a timeout leaves nothing running."""
+    global VAULT
+    import tempfile
+    import time
+    real = VAULT
+    with tempfile.TemporaryDirectory() as t:
+        VAULT = Path(t)
+        try:
+            if git("init")[0] == 0:
+                (VAULT / "note.md").write_text("x", encoding="utf-8")
+                (VAULT / "note (pc's conflicted copy 2026-01-01).md").write_text("x", encoding="utf-8")
+                ignore_conflicted_copies()
+                ignore_conflicted_copies()
+                out = git("status", "--porcelain")[1]
+                assert "note.md" in out and "conflicted" not in out, out
+            # A grandchild that would write a file 3s from now must be dead by then.
+            mark = VAULT / "orphan"
+            child = f"import time; time.sleep(3); open({str(mark)!r}, 'w').close()"
+            parent = f"import subprocess, sys; subprocess.run([sys.executable, '-c', {child!r}])"
+            assert _run([sys.executable, "-c", parent], 1)[0] == 124
+            time.sleep(3.5)
+            assert not mark.exists(), "timeout left a child process running"
+        finally:
+            VAULT = real
+    print("vault-snapshot.py selftest: ok")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--check", action="store_true")
@@ -361,7 +445,11 @@ def main() -> int:
     ap.add_argument("--install-schedule", "--install-cron", dest="install_schedule",
                     action="store_true")
     ap.add_argument("--every-min", type=int, default=10, metavar="N")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+
+    if a.selftest:
+        return selftest()
 
     if a.install_schedule:
         sys.path.insert(0, str(Path(__file__).resolve().parent))

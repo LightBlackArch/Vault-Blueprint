@@ -101,6 +101,16 @@ a rule nobody reads is a rule nobody follows.
   breakdown. Details and sources go in a note; one line under the answer names
   the file.
 - **Never delete files without asking.** Everything else, just do it.
+- **Moving isn't deleting.** When I tell you to move something, do the whole
+  move, fix what pointed at it, and say where it went. Don't answer a move
+  order with a question, and don't do half of it.
+- **No spoilers.** Nothing past where I am in a show, game or book (its note in
+  `Atlas/Media/` says where) unless I ask outright. "When does X happen" gets an
+  episode or chapter number, not who or how. Search results spoil too: read
+  them, don't relay them.
+- **Five or more pictures to read at once: hand them to a cheaper, faster
+  helper model if you can start one**, have it return the facts as a table, and
+  check a few rows against the pictures yourself.
 - **Never tell me something was saved before it actually was.** Write the file,
   see it succeed, *then* say so — and name the file. Saying "I've added that to
   the note" without doing it is worse than not saving at all, because I'll stop
@@ -149,7 +159,8 @@ Parked or closed:
 
 1. **Never write inside `Privat/`.** Don't read it either. That's the private
    half; it exists so the rest of the vault can be fully open.
-2. Ask before deleting or moving anything. Creating and appending is fine.
+2. Ask before deleting anything, and before a move I didn't ask for. Creating
+   and appending is fine.
 3. New notes get frontmatter and wikilinks to related notes — see the
    `obsidian-markdown` skill and the conventions in `AIOS/vault-map.md`.
 4. When we make a real decision, write it down in the relevant project note so

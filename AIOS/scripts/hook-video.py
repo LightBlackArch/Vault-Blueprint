@@ -71,7 +71,8 @@ def install_hook(quiet=False):
     where this file actually is, so it's correct on any machine and under any
     username without editing anything.
     """
-    cmd = f"{sys.executable} {Path(__file__).resolve()}"
+    # Quoted: a vault path with a space in it would otherwise never run, silently.
+    cmd = f'"{sys.executable}" "{Path(__file__).resolve()}"'
     entry = {"type": "command", "command": cmd, "timeout": 300,
              "statusMessage": "Watching the video..."}
     done = []

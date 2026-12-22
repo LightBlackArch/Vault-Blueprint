@@ -7,12 +7,12 @@
     "system": "Blueprint owns it. Updated in place unless the user edited it, in which case they're asked."
   },
   "_what": "Every file this blueprint ships, and how much of it belongs to the blueprint versus to the person using it. Read by AIOS/scripts/blueprint-update.py. Generated \u2014 do not hand-edit; change the rules in AIOS/scripts/blueprint-manifest.py instead.",
-  "count": 131,
+  "count": 133,
   "files": {
     ".gitignore": {
-      "bytes": 727,
+      "bytes": 800,
       "class": "seed",
-      "sha256": "6f157fd8017f74de3fbb8719543f200e0d42b6e5a10296dcf92a0524ba4ec760"
+      "sha256": "2d85a0c5eb87e91d9a4c144aa114dda44b6e7940499f6affe4f4488e6d2ad5d5"
     },
     ".obsidian/app.json": {
       "bytes": 72,
@@ -65,14 +65,14 @@
       "sha256": "f85ebcdedefa494b3e4afabcfdb7e499506237e83d8cb173d81f6a301d6ce267"
     },
     "AIOS/me.md": {
-      "bytes": 10442,
+      "bytes": 11140,
       "class": "brain",
-      "sha256": "fbee9379bd5473f0be61515551f8165ad93f58f0a3aa99fa3c0b3b4954897469"
+      "sha256": "31304bf9b2981884654036c08ec3f3e319f04c958d4f755eb1563f4a771be86f"
     },
     "AIOS/reference/blueprint-changes.md": {
-      "bytes": 44561,
+      "bytes": 48493,
       "class": "system",
-      "sha256": "dcc47c0c5516590d69a726384a95963f101b54644f7e0625059af83459459d04"
+      "sha256": "597a9171606d08e37822d93331e179527c632b34abbbce472f8d424eb0945620"
     },
     "AIOS/reference/canon.md": {
       "bytes": 1195,
@@ -100,9 +100,9 @@
       "sha256": "85fa244fc5992f87b612e79a92525bb8060e4e9452afef0d046a37ecff5f2cbb"
     },
     "AIOS/reference/setup.md": {
-      "bytes": 9106,
+      "bytes": 9353,
       "class": "system",
-      "sha256": "52bd22ce5878cad9d2f6d0d7332f3ca6c2294b67d0752095f39c3b19528af1f2"
+      "sha256": "ab58b2c18a2cd87e2de47d768e6dd267c72c786d1e9970c43323e6513f85bdb2"
     },
     "AIOS/reference/vault-conventions.md": {
       "bytes": 5374,
@@ -130,9 +130,9 @@
       "sha256": "289e198acc1051bd44a707db9930dd7da003f1f7b97edfbb21be05cdfc4f2d49"
     },
     "AIOS/scripts/blueprint-release.py": {
-      "bytes": 12451,
+      "bytes": 13395,
       "class": "system",
-      "sha256": "31b2567be6fd777e77c2f34beaf205e4a0629b506b01608fcd964d6aba9cc322"
+      "sha256": "57e42d0a3b5530aec4f4946c3acbffeeabe7935ae35aff44b539f02dd708900d"
     },
     "AIOS/scripts/blueprint-update.py": {
       "bytes": 38238,
@@ -209,10 +209,15 @@
       "class": "system",
       "sha256": "e50f7ecc08867f70d7da4d506fcd6f8f85d16a2ee1290050f54dffe543ff4d67"
     },
-    "AIOS/scripts/hook-video.py": {
-      "bytes": 6952,
+    "AIOS/scripts/hook-person.py": {
+      "bytes": 5299,
       "class": "system",
-      "sha256": "34547ccdc15419292319260d9b1d14ff949512133638ef56d881987daaa01012"
+      "sha256": "ed41004d142e21fb8fae0133ac09ef18ccb4bb0d0537d71e3ca0d610bee5a26c"
+    },
+    "AIOS/scripts/hook-video.py": {
+      "bytes": 7039,
+      "class": "system",
+      "sha256": "aaa2556800180407ed63d1ec2b038d043c2cb8ec50cbf4c8b3fa787e4d4bf56c"
     },
     "AIOS/scripts/link.py": {
       "bytes": 33636,
@@ -265,14 +270,19 @@
       "sha256": "3ec9416710049573df0b6a63bcac88f54e9e8a00e25b5776101683d9d86b30d4"
     },
     "AIOS/scripts/person.py": {
-      "bytes": 13424,
+      "bytes": 13781,
       "class": "system",
-      "sha256": "85f1d9989ee4a8c2990a0d1fc4a7d88d6efb8b7276bbb73e2279e7c29c20f01d"
+      "sha256": "b7f042030f05fc4ea30d10b7c19586cc578005a373ad867c0d2d368eecc2b114"
     },
     "AIOS/scripts/project-status.py": {
       "bytes": 4237,
       "class": "system",
       "sha256": "32107a495a37135f1e6ff8a915caa3f0dd62216f571646f4d9d685f1723c953e"
+    },
+    "AIOS/scripts/reminder.py": {
+      "bytes": 3424,
+      "class": "system",
+      "sha256": "85dcb7d723d05094c56a480ad2164902a78ed157b97db8d3f1bcbcd00dbbfe17"
     },
     "AIOS/scripts/route-check.py": {
       "bytes": 26667,
@@ -290,9 +300,9 @@
       "sha256": "d8ca9eac46c1a98199261f0873a2a7dbcb3d3dcc77c2d5cf053c1a4396784879"
     },
     "AIOS/scripts/scriptlog.py": {
-      "bytes": 3550,
+      "bytes": 4776,
       "class": "system",
-      "sha256": "2a3737deab50e161ceb0b2d9db19b398135c2dc3e554430e52c0a41467014511"
+      "sha256": "f957b5be90cee45fbce6cbe0b2e6d793125cbc92be802a6de87e105033491687"
     },
     "AIOS/scripts/search.py": {
       "bytes": 16669,
@@ -305,9 +315,9 @@
       "sha256": "5c62dd4ac2a6bffa8e5f84dd67f2b3b7eb1c45ea323fcedebfe0c9a49950bef1"
     },
     "AIOS/scripts/session-digest.py": {
-      "bytes": 9029,
+      "bytes": 9619,
       "class": "system",
-      "sha256": "ebbfbf87b08186819d2d3c4206e5fcb33f52aa13f0ec3e402decd0a25f40a1f8"
+      "sha256": "9b6f8594a536044d56a6b4c3c3d41c92e6a4c0dcc0d7d5f435978d365786abec"
     },
     "AIOS/scripts/setup-check.py": {
       "bytes": 12106,
@@ -350,9 +360,9 @@
       "sha256": "a98466516dd5800a8e932773cfea961ff2f7cc807302a3f380daee91c500aff2"
     },
     "AIOS/scripts/vault-snapshot.py": {
-      "bytes": 15891,
+      "bytes": 19472,
       "class": "system",
-      "sha256": "1146fee6f63afaea5deea6fcba6f3251018bb3f8e2a846560ac44083bcf60de8"
+      "sha256": "24d31a29d8cc4a7921c37e3b007d9bc20f21fdfe69617e9ec94ec6205b182fc4"
     },
     "AIOS/scripts/vault.py": {
       "bytes": 4186,
@@ -380,9 +390,9 @@
       "sha256": "7a6ba6783a03bd07aa56e7530d715c20f69f5ebc4ab854437ec4ef223334c134"
     },
     "AIOS/skill-map.md": {
-      "bytes": 14901,
+      "bytes": 15475,
       "class": "brain",
-      "sha256": "17b138dc55701ef5c3ecc85c8820c1ec9fac68a01fca181849b2820a3f4f0d74"
+      "sha256": "4d9cd3a570e230b9ced8e662027c674ad4173b99dfe9ff7c642eee8e78214001"
     },
     "AIOS/skills/README.md": {
       "bytes": 4519,
@@ -665,5 +675,5 @@
       "sha256": "7837e4f927d0421548ead054981327b2b83f14f44917bae1a6824378549658ac"
     }
   },
-  "generated": "2026-11-18T15:54:29"
+  "generated": "2026-12-22T10:12:18"
 }

@@ -157,6 +157,16 @@ def main(argv):
     elif cmd == "context":
         print("Recent sessions in this vault (newest first):")
         print("\n".join(line(r) for r in rows[:5]) or "none yet")
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import reminder
+            live = reminder.due(reminder.load(), dt.date.today())
+        except Exception as e:      # a broken reminder file must not cost you the session list
+            print(f"(reminders could not be read: {e})")
+            live = []
+        if live:
+            print("Standing reminders. Say each one in your first reply, until told to stop it:")
+            print("\n".join(f"- {r['text']}  (stop: python3 AIOS/scripts/reminder.py stop {r['id']})" for r in live))
     else:
         print(__doc__)
         return 2
